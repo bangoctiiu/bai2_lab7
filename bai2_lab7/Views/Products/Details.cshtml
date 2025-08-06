@@ -1,0 +1,56 @@
+﻿@model bai2_lab7.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="row product-detail-page">
+    <div class="col-md-7">
+        <img src="@Model.ImagePath" alt="@Model.Name" class="img-fluid" />
+    </div>
+
+    <div class="col-md-5">
+        <h2 class="product-title">@Model.Name.ToUpper()</h2>
+
+        <div class="price-rating-section">
+            <p class="price">@Model.UnitPrice.ToString("C0")</p>
+            <div class="rating">
+                <span>⭐ ⭐ ⭐ ⭐ ⭐ (@Model.Rating)</span>
+            </div>
+        </div>
+
+        <div class="d-grid gap-2 my-4">
+            <button class="btn btn-dark btn-lg" type="button">ADD TO CART</button>
+            <button class="btn btn-primary btn-lg" type="button">BUY IT NOW</button>
+        </div>
+
+        <p class="demo-text">
+            This is a demonstration store. You can purchase products like this from Leica Store Miami.
+        </p>
+
+        <div class="description-tabs">
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="details-tab" data-bs-toggle="tab" data-bs-target="#details" type="button" role="tab">Details</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab">S Specs</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="lens-tab" data-bs-toggle="tab" data-bs-target="#lens" type="button" role="tab">Lens Specs</button>
+                </li>
+            </ul>
+            <div class="tab-content" id="myTabContent">
+                <div class="tab-pane fade show active" id="details" role="tabpanel">
+                    @Model.Description
+                </div>
+                <div class="tab-pane fade" id="specs" role="tabpanel">
+                    Thông số kỹ thuật của thân máy...
+                </div>
+                <div class="tab-pane fade" id="lens" role="tabpanel">
+                    Thông số kỹ thuật của ống kính...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,79 @@
+﻿@model IEnumerable<bai2_lab7.Models.Product>
+
+@{
+    ViewData["Title"] = "Leica Store";
+}
+
+<div class="shop-for-section">
+    <div class="section-header">
+        <h4>SHOP FOR</h4>
+        <a href="#" class="view-more">More categories ›</a>
+    </div>
+    <div class="category-list">
+        <div class="category-item">
+            <a href="#"><img src="/images/camera1.jpg" alt="Accessories" /></a>
+            <span>Accessories</span>
+        </div>
+        <div class="category-item">
+            <a href="#"><img src="/images/camera1.jpg" alt="Cameras" /></a>
+            <span>Cameras</span>
+        </div>
+        <div class="category-item">
+            <a href="#"><img src="/images/camera1.jpg" alt="Lenses" /></a>
+            <span>Lenses</span>
+        </div>
+        <div class="category-item">
+            <a href="#"><img src="/images/camera1.jpg" alt="Cases" /></a>
+            <span>Cases</span>
+        </div>
+        <div class="category-item">
+            <a href="#"><img src="/images/camera1.jpg" alt="Bags" /></a>
+            <span>Bags</span>
+        </div>
+        <div class="category-item">
+            <a href="#"><img src="/images/camera1.jpg" alt="Thumbs Up" /></a>
+            <span>Thumbs Up</span>
+        </div>
+    </div>
+</div>
+
+<div class="featured-collection-section">
+    <div class="section-header">
+        <h4>FEATURED COLLECTION</h4>
+        <a href="#" class="view-more">More leica's ›</a>
+    </div>
+    <div class="row gx-4 gy-5">
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="product-card">
+                    <a asp-action="Details" asp-route-id="@item.ProductId">
+                        <img src="@item.ImagePath" class="product-image" alt="@item.Name">
+                    </a>
+                    <div class="product-info">
+                        <h6 class="product-brand text-uppercase">@item.Brand</h6>
+                        <p class="product-name">
+                            <a asp-action="Details" asp-route-id="@item.ProductId">@item.Name</a>
+                        </p>
+                        <div class="product-price">
+                            @if (item.DiscountPrice.HasValue)
+                            {
+                                <span class="discount-price">@item.DiscountPrice.Value.ToString("C0")</span>
+                                <span class="original-price">@item.UnitPrice.ToString("C0")</span>
+                            }
+                            else
+                            {
+                                <span class="regular-price">@item.UnitPrice.ToString("C0")</span>
+                            }
+                        </div>
+                    </div>
+                    @if (item.DiscountPrice.HasValue)
+                    {
+                        var savedAmount = item.UnitPrice - item.DiscountPrice.Value;
+                        <div class="save-badge">SAVE @savedAmount.ToString("C0")</div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
